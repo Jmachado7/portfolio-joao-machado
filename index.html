@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João Machado Dev</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #131E40;
+    --blue: #1C2B59;
+    --dark: #0D1326;
+    --gray: #8C8C88;
+    --light: #F2F2F2;
+    --accent: #4A6CF7;
+    --accent2: #7B8CDE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,19,38,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(242,242,242,0.06);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    color: var(--light);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent2); }
+
+  nav { display: flex; align-items: center; gap: 2.5rem; }
+
+  nav a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--light); }
+
+  .btn-contact {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .btn-contact:hover {
+    background: var(--accent2) !important;
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 700px 500px at 80% 40%, rgba(74,108,247,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 300px at 10% 80%, rgba(28,43,89,0.5) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(74,108,247,0.15);
+    border: 1px solid rgba(74,108,247,0.3);
+    color: var(--accent2);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-name .line2 { color: var(--accent2); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #3a5ce0; transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--light);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(242,242,242,0.2);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent2); transform: translateY(-2px); }
+
+  /* Photo */
+  .hero-photo-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-photo-frame {
+    width: 320px;
+    height: 380px;
+    border-radius: 180px 180px 120px 120px;
+    background: var(--navy);
+    border: 2px solid rgba(74,108,247,0.25);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .hero-photo-frame .placeholder-avatar {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    color: var(--gray);
+  }
+
+  .placeholder-avatar svg { opacity: 0.4; }
+
+  .placeholder-avatar p { font-size: 0.8rem; opacity: 0.5; text-align: center; padding: 0 1rem; }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -12px;
+    right: -12px;
+    background: var(--navy);
+    border: 1px solid rgba(74,108,247,0.3);
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .hero-badge strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent2);
+  }
+
+  .hero-badge span { font-size: 0.75rem; color: var(--gray); }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 6rem 4rem; }
+
+  .section-header { margin-bottom: 3.5rem; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.7rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .max-w { max-width: 1200px; margin: 0 auto; }
+
+  /* ── SOBRE ── */
+  #sobre { background: var(--navy); }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .sobre-text p {
+    color: var(--gray);
+    line-height: 1.85;
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .sobre-text p:last-child { margin-bottom: 0; }
+
+  /* Languages */
+  .langs-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+  }
+
+  .lang-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .lang-item { }
+
+  .lang-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-size: 0.88rem;
+  }
+
+  .lang-name { color: var(--light); font-weight: 400; }
+  .lang-pct { color: var(--accent2); }
+
+  .lang-bar {
+    height: 4px;
+    background: rgba(242,242,242,0.08);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .lang-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+    animation: fillBar 1.2s ease forwards;
+    transform-origin: left;
+  }
+
+  @keyframes fillBar {
+    from { width: 0 !important; }
+    to { }
+  }
+
+  /* ── HABILIDADES ── */
+  #habilidades { background: var(--dark); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--navy);
+    border: 1px solid rgba(242,242,242,0.06);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(74,108,247,0.35);
+    transform: translateY(-4px);
+  }
+
+  .skill-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(74,108,247,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+  }
+
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+  }
+
+  .skill-card p {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .skill-tag {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    background: rgba(74,108,247,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(74,108,247,0.2);
+  }
+
+  /* ── FORMAÇÃO ── */
+  #formacao { background: var(--navy); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px; bottom: 0;
+    width: 1px;
+    background: rgba(74,108,247,0.25);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.42rem;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--dark);
+  }
+
+  .timeline-year {
+    font-size: 0.75rem;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-inst {
+    font-size: 0.88rem;
+    color: var(--gray);
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-top: 0.5rem;
+    line-height: 1.65;
+  }
+
+  /* ── PROJETOS ── */
+  #projetos { background: var(--dark); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .project-card {
+    background: var(--navy);
+    border: 1px solid rgba(242,242,242,0.06);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(74,108,247,0.35);
+    transform: translateY(-5px);
+  }
+
+  .project-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background: var(--blue);
+  }
+
+  .project-img-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, var(--blue) 0%, rgba(74,108,247,0.15) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--gray);
+    font-size: 0.8rem;
+  }
+
+  .project-img-placeholder svg { opacity: 0.3; }
+
+  .project-body { padding: 1.5rem; }
+
+  .project-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    background: rgba(74,108,247,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(74,108,247,0.2);
+    display: inline-block;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+  }
+
+  .project-link {
+    font-size: 0.85rem;
+    color: var(--accent2);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .project-link:hover { color: #fff; }
+  .project-link::after { content: ' →'; }
+
+  /* ── SOCIAL ── */
+  #social {
+    background: var(--navy);
+    text-align: center;
+  }
+
+  .social-subtitle {
+    font-size: 1rem;
+    color: var(--gray);
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .social-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--dark);
+    border: 1px solid rgba(242,242,242,0.08);
+    border-radius: 12px;
+    padding: 1rem 1.6rem;
+    text-decoration: none;
+    color: var(--light);
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    min-width: 180px;
+    justify-content: center;
+  }
+
+  .social-link:hover {
+    border-color: var(--accent2);
+    background: rgba(74,108,247,0.08);
+    transform: translateY(-3px);
+  }
+
+  .social-link svg { flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(242,242,242,0.06);
+    text-align: center;
+    padding: 2rem 4rem;
+    font-size: 0.82rem;
+    color: var(--gray);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    header { padding: 1.2rem 2rem; }
+    nav { gap: 1.5rem; }
+    #hero, section { padding: 6rem 2rem 4rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-photo-wrap { order: -1; }
+    .hero-photo-frame { width: 240px; height: 290px; }
+    .sobre-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav a:not(.btn-contact) { display: none; }
+    .hero-name { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#hero" class="logo">dev<span>.</span>João Machado</a>
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#formacao">Formação</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#social">Contato</a>
+    <a href="contato.html" class="btn-contact">Fale comigo</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="hero-tag">Disponível para projetos</span>
+      <h1 class="hero-name">
+        Olá, eu sou<br>
+        <span class="line2">João Machado</span>
+      </h1>
+      <p class="hero-desc">
+        Desenvolvedor especialista em criar soluções elegantes e funcionais. Especialista em desenvolvimento web, transformando ideias em código limpo e eficiente.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projetos" class="btn-primary">Ver projetos</a>
+        <a href="contato.html" class="btn-secondary">Baixar currículo</a>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <!-- Substitua o src abaixo pelo caminho da sua foto .png -->
+        <img src="assets/joão.PNG" alt="João Machado">
+        <div class="placeholder-avatar">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+            <circle cx="36" cy="28" r="16" stroke="#8C8C88" stroke-width="2"/>
+            <path d="M8 64c0-15.464 12.536-28 28-28s28 12.536 28 28" stroke="#8C8C88" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <strong>1+</strong>
+        <span>ano de experiência</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="max-w">
+    <div class="sobre-grid reveal">
+      <div class="sobre-text">
+        <div class="section-header">
+          <span class="section-tag">Sobre mim</span>
+          <h2 class="section-title">Quem sou<br>e o que faço</h2>
+        </div>
+        <p>
+Sou João Machado, desenvolvedor web focado na criação de sites profissionais que unem inovação, desempenho e funcionalidade. Acredito que um bom projeto vai além da estética: ele precisa ser intuitivo, eficiente e entregar uma experiência real para o usuário.
+
+Trabalho com uma abordagem que combina design estratégico e código limpo, buscando sempre desenvolver soluções modernas, responsivas e alinhadas às necessidades de cada cliente. Estou constantemente me atualizando para acompanhar as tendências do mercado e aplicar as melhores práticas no desenvolvimento web.
+
+Para mim, cada projeto é único. Por isso, procuro entender a fundo cada demanda, transformando ideias em soluções digitais sólidas, funcionais e visualmente marcantes, sempre com foco em qualidade e resultados.        </p>
+        <p>
+          Minha abordagem combina boas práticas de programação com atenção aos detalhes, garantindo que cada projeto seja não apenas funcional, mas também bem estruturado e fácil de manter.
+        </p>
+        <p>
+          <!-- Personalize com sua história aqui -->
+          Atualmente disponível para novos projetos e oportunidades. Se você tem um projeto em mente, vamos conversar!
+        </p>
+      </div>
+
+      <div class="sobre-langs">
+        <p class="langs-title">Linguagens e tecnologias</p>
+        <div class="lang-list">
+          <div class="lang-item">
+            <div class="lang-info"><span class="lang-name">Python</span><span class="lang-pct">90%</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:90%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-info"><span class="lang-name">HTML</span><span class="lang-pct">95%</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-info"><span class="lang-name">CSS</span><span class="lang-pct">95%</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-info"><span class="lang-name">Java</span><span class="lang-pct">80%</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:80%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-info"><span class="lang-name">MySQL</span><span class="lang-pct">85%</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:85%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="max-w">
+    <div class="section-header reveal">
+      <span class="section-tag">Competências</span>
+      <h2 class="section-title">Habilidades e<br>conhecimentos</h2>
+    </div>
+
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <h3>Desenvolvimento Web</h3>
+        <p>Criação de interfaces modernas, responsivas e acessíveis com foco em performance e experiência do usuário.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">Responsivo</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Java &amp; Back-end</h3>
+        <p>Desenvolvimento de aplicações robustas com Java, focando em lógica de negócio e integração com sistemas.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">POO</span>
+          <span class="skill-tag">APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Python</h3>
+        <p>Scripts de automação, análise de dados e desenvolvimento de aplicações com Python para diversas finalidades.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Python 3</span>
+          <span class="skill-tag">Automação</span>
+          <span class="skill-tag">Scripts</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Banco de Dados</h3>
+        <p>Modelagem, criação e otimização de bancos de dados relacionais com foco em performance e integridade.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Modelagem</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Ferramentas e Versionamento</h3>
+        <p>Uso de ferramentas de controle de versão e ambiente de desenvolvimento para melhor produtividade.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+
+      <div class="skill-card"> 
+        <h3>Soft Skills</h3>
+        <p>Resolução de problemas, trabalho em equipe, comunicação clara e capacidade de aprendizado rápido.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Proatividade</span>
+          <span class="skill-tag">Trabalho em equipe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section id="formacao">
+  <div class="max-w">
+    <div class="section-header reveal">
+      <span class="section-tag">Trajetória</span>
+      <h2 class="section-title">Formação e<br>experiência</h2>
+    </div>
+
+    <div class="sobre-grid reveal">
+      <div>
+        <p class="langs-title" style="margin-bottom:2rem">🎓 Formação acadêmica</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <p class="timeline-year">2026 – Atual</p>
+            <h3 class="timeline-title">Técnico em Desenvolvimento de Sistemas</h3>
+            <p class="timeline-inst">Senai</p>
+          </div>
+        </div>
+      </div>
+
+      <!--
+      <div>
+        <p class="langs-title" style="margin-bottom:2rem">💼 Experiência profissional</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <p class="timeline-year">2024 – Atual</p>
+            <h3 class="timeline-title">Desenvolvedor Júnior</h3>
+            <p class="timeline-inst">Nome da Empresa</p>
+            <p class="timeline-desc">Desenvolvimento de sistemas web e manutenção de banco de dados.</p>
+          </div>
+          <div class="timeline-item">
+            <p class="timeline-year">2023</p>
+            <h3 class="timeline-title">Estágio em TI</h3>
+            <p class="timeline-inst">Nome da Empresa</p>
+            <p class="timeline-desc">Suporte técnico e desenvolvimento de aplicações internas.</p>
+          </div>
+        </div>
+        -->
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="max-w">
+    <div class="section-header reveal">
+      <span class="section-tag">Portfólio</span>
+      <h2 class="section-title">Projetos em<br>destaque</h2>
+    </div>
+
+    <div class="projects-grid reveal">
+
+      <!-- PROJETO 1 — substitua src da imagem e os textos -->
+      <div class="project-card">
+         <img src="assets/loja-roupas.png" alt="Projeto 1" class="project-img"> 
+        <div class="project-body">
+          <span class="project-badge">Web</span>
+          <h3 class="project-title">Site Loja de roupas JK</h3>
+          <p class="project-desc">Site de roupas com foco em apresentar produtos de forma clara, moderna e organizada. O projeto valoriza um design atrativo, navegação intuitiva e responsividade, proporcionando uma boa experiência ao usuário em diferentes dispositivos.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>  
+          
+</section>
+
+<!-- REDES SOCIAIS -->
+<section id="social">
+  <div class="max-w">
+    <div class="section-header reveal" style="text-align:center">
+      <span class="section-tag">Conecte-se</span>
+      <h2 class="section-title">Minhas redes<br>sociais</h2>
+    </div>
+    <p class="social-subtitle reveal">Fique à vontade para me seguir e entrar em contato pelas redes abaixo.</p>
+
+    <div class="social-grid reveal">
+
+      <!-- ✏️ Substitua os href="#" pelos seus links reais -->
+      <!--<a href="https://linkedin.com/in/seu-usuario" class="social-link" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a> -->
+
+      <a href="https://github.com/Jmachado7" class="social-link" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+
+      <a href="https://www.instagram.com/joao.machado77/" class="social-link" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+
+      <a href="https://wa.me/qr/WF43GKVTEQ5UL1" class="social-link" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/><path d="M11.997 2C6.477 2 2 6.477 2 12c0 1.7.44 3.296 1.21 4.687L2 22l5.478-1.188A9.947 9.947 0 0011.997 22C17.523 22 22 17.523 22 12S17.523 2 11.997 2z"/></svg>
+        WhatsApp
+      </a>
+
+      <!--<a href="mailto:joaoamsousa09@gmail.com" class="social-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        E-mail
+      </a> -->
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Desenvolvido por <strong>João Machado</strong> · Todos os direitos reservados &copy; 2025</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato & Currículo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #131E40;
+    --blue: #1C2B59;
+    --dark: #0D1326;
+    --gray: #8C8C88;
+    --light: #F2F2F2;
+    --accent: #4A6CF7;
+    --accent2: #7B8CDE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,19,38,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(242,242,242,0.06);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    color: var(--light);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent2); }
+
+  nav { display: flex; align-items: center; gap: 2.5rem; }
+
+  nav a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--light); }
+
+  .btn-back {
+    background: rgba(74,108,247,0.12);
+    color: var(--accent2) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    border: 1px solid rgba(74,108,247,0.25);
+    transition: background 0.2s !important;
+  }
+
+  .btn-back:hover { background: rgba(74,108,247,0.22) !important; }
+
+  /* MAIN */
+  main {
+    padding: 8rem 4rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.7rem;
+  }
+
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+
+  .page-sub {
+    font-size: 1rem;
+    color: var(--gray);
+  }
+
+  /* GRID */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  /* FORM CARD */
+  .card {
+    background: var(--navy);
+    border: 1px solid rgba(242,242,242,0.07);
+    border-radius: 16px;
+    padding: 2rem 2.2rem;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-sub {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 1.8rem;
+    line-height: 1.6;
+  }
+
+  /* FORM */
+  .form-group { margin-bottom: 1.2rem; }
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--gray);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.04em;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: rgba(13,19,38,0.6);
+    border: 1px solid rgba(242,242,242,0.1);
+    border-radius: 8px;
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  input::placeholder, textarea::placeholder { color: rgba(140,140,136,0.5); }
+  input:focus, textarea:focus { border-color: rgba(74,108,247,0.5); }
+
+  textarea { height: 130px; }
+
+  .btn-send {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.4rem;
+  }
+
+  .btn-send:hover { background: #3a5ce0; transform: translateY(-1px); }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: var(--gray);
+    text-align: center;
+    margin-top: 0.8rem;
+    opacity: 0.7;
+  }
+
+  /* SUCCESS */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem 0;
+  }
+
+  .form-success .check {
+    width: 56px;
+    height: 56px;
+    background: rgba(74,108,247,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+  }
+
+  .form-success h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-success p { font-size: 0.9rem; color: var(--gray); }
+
+  /* SIDE COLUMN */
+  .side-col { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  /* CURRICULUM CARD */
+  .cv-card {
+    background: linear-gradient(135deg, var(--navy) 0%, rgba(28,43,89,0.8) 100%);
+    border: 1px solid rgba(74,108,247,0.25);
+    border-radius: 16px;
+    padding: 2rem 2.2rem;
+    text-align: center;
+  }
+
+  .cv-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(74,108,247,0.12);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+  }
+
+  .cv-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .cv-sub {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ✏️ O botão abaixo faz o download automaticamente do arquivo curriculo.pdf */
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    width: 100%;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-download:hover { background: #3a5ce0; transform: translateY(-1px); }
+
+  .cv-format {
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-top: 0.7rem;
+    opacity: 0.7;
+  }
+
+  /* INFO CARD */
+  .info-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .info-ico {
+    width: 38px;
+    height: 38px;
+    background: rgba(74,108,247,0.1);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .info-text strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 0.1rem;
+  }
+
+  .info-text span {
+    font-size: 0.82rem;
+    color: var(--gray);
+  }
+
+  .info-text a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-size: 0.82rem;
+  }
+
+  .info-text a:hover { text-decoration: underline; }
+
+  /* AVAIL BADGE */
+  .avail {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(74,108,247,0.08);
+    border: 1px solid rgba(74,108,247,0.2);
+    border-radius: 100px;
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+    color: var(--accent2);
+    margin-top: 0.5rem;
+    width: fit-content;
+  }
+
+  .avail-dot {
+    width: 8px; height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 1.8s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.6; transform:scale(0.8); }
+  }
+
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(242,242,242,0.06);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    color: var(--gray);
+  }
+
+  @media (max-width: 900px) {
+    header { padding: 1.2rem 2rem; }
+    main { padding: 7rem 2rem 4rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav a:not(.btn-back) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">dev<span>.</span>portfolio</a>
+  <nav>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#projetos">Projetos</a>
+    <a href="index.html#social">Redes</a>
+    <a href="index.html" class="btn-back">← Voltar ao portfólio</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-header">
+    <span class="section-tag">Vamos conversar</span>
+    <h1 class="page-title">Contato &amp; Currículo</h1>
+    <p class="page-sub">Envie uma mensagem ou baixe meu currículo em PDF.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <!-- FORM -->
+    <div class="card">
+      <h2 class="card-title">Envie uma mensagem</h2>
+      <p class="card-sub">Preencha o formulário e responderei em breve.</p>
+
+      <form id="contact-form">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Assunto</label>
+          <input type="text" placeholder="Do que se trata?" required>
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea placeholder="Escreva sua mensagem aqui..." required></textarea>
+        </div>
+        <button type="submit" class="btn-send">Enviar mensagem</button>
+        <p class="form-note">Seus dados são usados apenas para responder ao contato.</p>
+      </form>
+
+      <div class="form-success" id="form-success">
+        <div class="check">✓</div>
+        <h3>Mensagem enviada!</h3>
+        <p>Obrigado pelo contato. Responderei em breve.</p>
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <div class="side-col">
+
+      <!-- CURRÍCULO -->
+      <div class="cv-card">
+        <div class="cv-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7B8CDE" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h2 class="cv-title">Currículo Virtual</h2>
+        <p class="cv-sub">
+          Baixe meu currículo completo em PDF com todas as minhas experiências, formações e habilidades.
+        </p>
+        <!--
+          ✏️ INSTRUÇÃO:
+          Coloque o arquivo do currículo na mesma pasta que este HTML
+          com o nome "curriculo.pdf" — o download acontece automaticamente.
+          Para usar outro nome, edite o atributo href e download abaixo.
+        -->
+        <a href="curriculo.pdf" download="curriculo.pdf" class="btn-download">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Baixar Currículo em PDF
+        </a>
+        <p class="cv-format">Formato PDF · Atualizado em 2025</p>
+      </div>
+
+      <!-- INFORMAÇÕES DE CONTATO -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:1.2rem">Informações de contato</h2>
+        <div class="avail">
+          <span class="avail-dot"></span>
+          Disponível para novos projetos
+        </div>
+        <br>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7B8CDE" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="info-text">
+              <strong>E-mail</strong>
+              <!-- ✏️ Substitua pelo seu e-mail -->
+              <a href="mailto:joaoamsousa09@gmail.com">joaoamsousa09@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7B8CDE" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="info-text">
+              <strong>Telefone / WhatsApp</strong>
+              <!-- ✏️ Substitua pelo seu número -->
+              <a href="https://wa.me/5511932663632" target="_blank">(11) 93266-3632</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7B8CDE" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="info-text">
+              <strong>Localização</strong>
+              <!-- ✏️ Substitua pela sua cidade -->
+              <span>Cajamar, SP — Brasil</span>
+            </div>
+          </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Desenvolvido por <strong>João Machado</strong> · Todos os direitos reservados &copy; 2025</p>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  });
+</script>
+</body>
+</html>
